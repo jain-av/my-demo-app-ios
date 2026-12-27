@@ -112,6 +112,10 @@ class CatalogViewController: UIViewController {
         sortPopUpView.removeFromSuperview()
     }
     
+    private func price(of product: NSDictionary) -> Double {
+        return Double(product.value(forKey: "ProductPrice") as? String ?? "") ?? 0
+    }
+    
     @IBAction func priceAscendingButton(_ sender: UIButton) {
         selection(button: sender)
         
@@ -120,7 +124,7 @@ class CatalogViewController: UIViewController {
         
         let productDic = Engine.sharedInstance.productList
         Engine.sharedInstance.productList = productDic.sorted(by: {(str1, str2)  -> Bool in
-            return ((str1 as NSDictionary).value(forKey: "ProductPrice") as! String) < ((str2 as NSDictionary).value(forKey: "ProductPrice") as! String)
+            return self.price(of: str1) < self.price(of: str2)
           })
         
         productsCV.reloadData()
@@ -136,7 +140,7 @@ class CatalogViewController: UIViewController {
         
         let productDic = Engine.sharedInstance.productList
         Engine.sharedInstance.productList = productDic.sorted(by: {(str1, str2)  -> Bool in
-            return ((str1 as NSDictionary).value(forKey: "ProductPrice") as! String) > ((str2 as NSDictionary).value(forKey: "ProductPrice") as! String)
+            return self.price(of: str1) > self.price(of: str2)
           })
         productsCV.reloadData()
         
